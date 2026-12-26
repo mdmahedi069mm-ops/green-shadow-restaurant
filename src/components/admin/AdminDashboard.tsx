@@ -271,17 +271,7 @@ export const AdminDashboard: React.FC = () => {
               )}
             </button>
 
-            <div className="text-center pt-2">
-              <button
-                type="button"
-                onClick={() => setIsRegisterMode(!isRegisterMode)}
-                className="text-xs text-emerald-800 hover:text-emerald-950 font-semibold underline underline-offset-2 transition-colors"
-              >
-                {isRegisterMode
-                  ? '← Already have staff credentials? Sign In'
-                  : 'New restaurant staff or fresh deployment? Register Account →'}
-              </button>
-            </div>
+            
           </form>
 
           {/* Secure Staff Guidance */}
