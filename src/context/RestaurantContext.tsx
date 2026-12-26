@@ -252,6 +252,11 @@ interface RestaurantContextType {
 
 const RestaurantContext = createContext<RestaurantContextType | undefined>(undefined);
 
+// Unguessable IDs: order and reservation documents are readable by anyone who knows the ID
+const secureId = (prefix: string): string =>
+  `${prefix}-${Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) =>
+    '0123456789ABCDEFGHJKMNPQRSTVWXYZ'[b % 32]).join('')}`;
+
 const STORAGE_KEYS = {
   INFO: 'greenshadow_restaurant_info',
   CATEGORIES: 'greenshadow_menu_categories',
@@ -809,7 +814,7 @@ export const RestaurantProvider: React.FC<{ children: ReactNode }> = ({ children
     paymentMethod: PaymentMethod,
     paymentMeta?: { mobileNumber?: string; cardDetails?: any; transactionId?: string }
   ): Promise<Order> => {
-    const orderId = `GS-${Math.floor(1000 + Math.random() * 9000)}`;
+    const orderId = secureId('GS');
     const nowIso = new Date().toISOString();
 
     const paymentDetails: PaymentDetails = {
@@ -1161,7 +1166,7 @@ export const RestaurantProvider: React.FC<{ children: ReactNode }> = ({ children
   const addReservation = async (res: Omit<Reservation, 'id' | 'status' | 'createdAt'>): Promise<Reservation> => {
     const newRes: Reservation = {
       ...res,
-      id: `RES-${Math.floor(1000 + Math.random() * 9000)}`,
+      id: secureId('RES'),
       status: 'Pending',
       createdAt: new Date().toISOString()
     };
